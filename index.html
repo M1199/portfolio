@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>بورتفوليو إعلانات فيديو</title>
-<meta name="description" content="بعمل إعلانات فيديو للمنتجات. 9 نماذج من شغلي.">
+<meta name="description" content="بعمل إعلانات فيديو للمنتجات. 19 نموذج من شغلي: إكسسوارات، ملابس، كمبيوتر وموبايلات.">
 <meta property="og:title" content="بعمل إعلانات فيديو للمنتجات">
-<meta property="og:description" content="9 نماذج من شغلي، اتفرج عليهم بالصوت.">
+<meta property="og:description" content="19 نموذج من شغلي، اتفرج عليهم بالصوت.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc21a'/%3E%3Cpath d='M11 8v16l13-8z' fill='%2317101a'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -37,8 +37,11 @@ header #name{font-weight:800;font-size:20px;margin:0 0 10px}
 #what li{color:#d9cfe0}#what b{display:block;color:var(--sun);font-size:20px;line-height:1.45;margin-bottom:6px}
 #talk{background:var(--sun);color:var(--dark);padding-block:clamp(40px,6vw,72px)}#talk p{margin:0 0 12px;font-size:18px}#num{text-align:right;font-weight:800;margin-top:12px!important}
 footer{padding-block:24px;font-size:14px;color:var(--soft)}
-#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
-@media(min-width:760px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#grid{display:grid;gap:clamp(40px,5vw,64px) 24px}
+.cat h2{margin:0}.cat p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.row{display:grid;gap:28px 16px;margin-top:20px}
+@media(min-width:760px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}.five{grid-column:span 5}.three{grid-column:span 3}.two{grid-column:span 2}.row{gap:28px 24px}.five .row{grid-template-columns:repeat(5,minmax(0,1fr))}.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}.two .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:759px){.row{grid-auto-flow:column;grid-auto-columns:min(58vw,260px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none;padding-block:4px}.row::-webkit-scrollbar{display:none}.row>*{scroll-snap-align:start}.you{align-self:start}}
 .you{aspect-ratio:9/16;border-radius:18px;background:var(--sun);color:var(--dark);display:grid;place-content:center;text-align:center;padding:14px;text-decoration:none;font-size:14px}.you b{font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:900;margin-bottom:8px}
 .card{display:flex;flex-direction:column;justify-content:flex-start;text-align:start}.card>*{width:100%}bdi{white-space:nowrap}@media(max-width:640px){.card b{font-size:15px!important}}
 .card span.pic{display:block;position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#ddd}
@@ -63,17 +66,17 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}
 @media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-top:32px}.fan{min-height:270px;margin-top:20px}.fan img{top:8px;width:40%;transform-origin:top}.fan img:nth-child(1){transform:translate(-118%,22px) rotate(-9deg)}.fan img:nth-child(2){transform:translate(18%,22px) rotate(9deg)}.fan img:nth-child(3){transform:translate(-50%,0)}#up,#down{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="in"><div><p id="name" hidden></p><h1>بعمل إعلانات فيديو للمنتجات</h1><p>دي 9 نماذج من شغلي. دوس على أي واحد واتفرج عليه بالصوت.</p>
+<header><div class="in"><div><p id="name" hidden></p><h1>بعمل إعلانات فيديو للمنتجات</h1><p>دي 19 نموذج من شغلي. دوس على أي واحد واتفرج عليه بالصوت.</p>
 <button id="all"><svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.5.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>شوف الشغل</button> <a class="wa" hidden>كلمني واتساب</a></div>
-<div class="fan"><img src="v/spacebuds-z.jpg" alt=""><img src="v/samsung-25w.jpg" alt=""><img src="v/zr-882.jpg" alt=""></div></div></header>
-<main class="in"><h2>نماذج من الشغل</h2><div id="grid"></div></main>
+<div class="fan"><img src="v/nike-air-force.jpg" alt=""><img src="v/dior-ring.jpg" alt=""><img src="v/gucci-marmont.jpg" alt=""></div></div></header>
+<main class="in" id="grid"></main>
 <section id="what"><div class="in"><h2>كل فيديو فيه إيه؟</h2><ul>
 <li><b>فكرة تخطف في أول ثانيتين</b>لكل منتج بداية مختلفة طالعة من المنتج نفسه.</li>
 <li><b>كلام بالعامية المصرية</b>جمل قصيرة وواضحة، والمميزات المهمة بس.</li>
 <li><b>موسيقى ومؤثرات</b>متظبطة على حركة المنتج والكلام.</li>
-<li><b>مقاس الموبايل</b>فيديو بالطول، حوالي 19 ثانية، للريلز والتيك توك والستوري.</li></ul></div></section>
+<li><b>مقاس الموبايل</b>فيديو بالطول، من 17 لـ 19 ثانية، للريلز والتيك توك والستوري.</li></ul></div></section>
 <section id="talk" hidden><div class="in"><h2>عايز إعلان لمنتجك؟</h2><p>ابعتلي صورة المنتج وكلمني على التفاصيل.</p><a class="wa" hidden>كلمني واتساب</a><p id="num" dir="ltr"></p></div></section>
-<footer class="in">الأسماء والعلامات التجارية ملك أصحابها، والفيديوهات معروضة كنماذج شغل.</footer>
+<footer class="in">الأسماء والعلامات التجارية ملك أصحابها. إعلانات Gucci وChanel وDior وMichael Kors وRay-Ban وNike وLevi's وadidas وLogitech وRazer تجريبية، اتعملت كنماذج شغل ومش بطلب من الشركات دي، وصور منتجاتها من Unsplash.</footer>
 <div id="view" role="dialog" aria-modal="true" aria-label="مشاهدة الإعلان"><div id="reel" tabindex="0"></div>
 <button class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <button class="rnd" id="mute" aria-label="كتم الصوت أو تشغيله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="s1" d="M17 8.500a5 5 0 0 1 0 7"/><path class="s0" d="M17 9l5 6M22 9l-5 6"/></svg></button>
@@ -83,18 +86,34 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}
 <script>{
 /* Fill these two in: the name shown at the top, and the WhatsApp number in international form, digits only. Empty = hidden. */
 const NAME='',WHATSAPP='201288992942';
-const ADS=[ // id = file name in v/ and the #link of that ad
- ['quilted-cases','جرابات موبايل مبطنة','جرابك اصفرّ؟ غيّره بقى!'],
- ['freepods-3c','oraimo FreePods 3C','ألو؟ مش سامعك!'],
- ['zr-5600','سماعات ZERO ZR 5600','سامع المزيكا ولا حاسسها؟'],
- ['aw-c053','وصلة شحن AW-C053','اتنيها، لفّها، شدّها'],
- ['zr-882','سماعة ZERO ZR-882','واحد، اتنين، تلاتة!'],
- ['spacebuds-z','oraimo SpaceBuds Z','زحمة، دوشة، كلاكسات'],
- ['samsung-25w','شاحن سامسونج 25W','1% وهيفصل!'],
- ['tab-a11-cases','جرابات Tab A11','التابلت بتاعك لابس إيه؟'],
- ['spacebuds-lite','oraimo SpaceBuds Lite','وقعت؟ ضاعت؟ راحت فين؟']];
+const CATS=[ // each category: title, note, class, ads. An ad is [file name in v/ and #link, name, first line]
+ ['إكسسوارات حريمي','إعلانات تجريبية، مش بطلب من البراندات','five',[
+  ['gucci-marmont','شنطة Gucci Marmont','في شنطة بتشيل حاجتك..'],
+  ['chanel-earrings','حلق Chanel','حاجة صغيّرة، بس كلامها كبير'],
+  ['dior-ring','خاتم Dior','افتحي العلبة بالراحة'],
+  ['michael-kors','ساعات Michael Kors','الساعة كام؟ ساعة شياكة!'],
+  ['ray-ban','نضارة Ray-Ban','الشمس طلعت؟ سيبيها تطلع!']]],
+ ['ملابس وفاشون','إعلانات تجريبية، مش بطلب من البراندات','three',[
+  ['nike-air-force','كوتشي Nike Air Force 1','يمين، شمال، يمين، انزل!'],
+  ['levis-501',"جينز Levi's 501",'جينز واحد وألف طلعة'],
+  ['adidas-samba','كوتشي adidas Samba','خط، خطين، تلاتة!']]],
+ ['كمبيوتر','إعلانات تجريبية، مش بطلب من البراندات','two',[
+  ['logitech-mx','ماوس Logitech MX Master','كليك، كليك كليك'],
+  ['razer-keyboard','كيبورد Razer','بتكتب؟ ولا بتلعب؟']]],
+ ['موبايلات وسماعات','','five',[
+  ['quilted-cases','جرابات موبايل مبطنة','جرابك اصفرّ؟ غيّره بقى!'],
+  ['freepods-3c','oraimo FreePods 3C','ألو؟ مش سامعك!'],
+  ['zr-5600','سماعات ZERO ZR 5600','سامع المزيكا ولا حاسسها؟'],
+  ['aw-c053','وصلة شحن AW-C053','اتنيها، لفّها، شدّها'],
+  ['zr-882','سماعة ZERO ZR-882','واحد، اتنين، تلاتة!'],
+  ['spacebuds-z','oraimo SpaceBuds Z','زحمة، دوشة، كلاكسات'],
+  ['samsung-25w','شاحن سامسونج 25W','1% وهيفصل!'],
+  ['tab-a11-cases','جرابات Tab A11','التابلت بتاعك لابس إيه؟'],
+  ['spacebuds-lite','oraimo SpaceBuds Lite','وقعت؟ ضاعت؟ راحت فين؟']]]];
+const ADS=CATS.flatMap(c=>c[3]);
 const $=i=>document.getElementById(i),view=$('view'),reel=$('reel'),play='<svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.500.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>';
-$('grid').innerHTML=ADS.map(([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل إعلان ${n}"><span class="pic"><img src="v/${id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w-]*( [\w-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`).join('')+'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>';
+const card=([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل إعلان ${n}"><span class="pic"><img src="v/${id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w'-]*( [\w'-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`;
+$('grid').innerHTML=CATS.map(([t,note,c,l],i)=>`<section class="cat ${c}"><h2>${t}</h2>${note?`<p>${note}</p>`:''}<div class="row">${l.map(card).join('')}${i==CATS.length-1?'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>':''}</div></section>`).join('');
 reel.innerHTML=ADS.map(([id,n])=>`<section><video src="v/${id}.mp4" poster="v/${id}.jpg" preload="none" playsinline loop aria-label="${n}"></video><div class="bar"><div></div></div></section>`).join('');
 const vids=[...reel.querySelectorAll('video')];let cur=-1,mute=false,from=null;
 const icon=()=>{$('mute').querySelector('.s0').style.display=mute?'':'none';$('mute').querySelector('.s1').style.display=mute?'none':''};
