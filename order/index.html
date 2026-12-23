@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>طلب فيديو لمنتجك</title>
+<meta name="claude:search" content="Arabic order form for a product video ad. A shop uploads photos of its product, one set per colour, writes a short description, the price and a WhatsApp number, and sends the order. Yellow header with a before and after picture, plain form below.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Alexandria;src:url(../fonts/arabic.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;src:url(../fonts/latin.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141017);--ink:light-dark(#17101a,#fbf6ff);--soft:light-dark(#5d5363,#b9adc2);--field:light-dark(#f5f1f7,#231c28);--line:light-dark(#8d8194,#7d7086);--bad:light-dark(#b3261e,#ff9c94);--sun:#ffc21a;--dark:#17101a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Alexandria,Tahoma,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #1f6bff;outline-offset:3px}
+.in{max-width:1040px;margin:auto;padding-inline:max(5vw,16px)}
+#preview{background:var(--dark);color:#fff;font-size:14px;padding-block:10px}
+header{background:var(--sun);color:var(--dark);overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:32px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.2;font-weight:900;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;font-size:17px;max-width:36ch}
+.pair{display:flex;justify-content:center;gap:16px}figure{margin:0;width:min(46%,170px);text-align:center;font-weight:800}
+figure img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;display:block;margin-bottom:6px}
+form{padding-block:36px 64px;display:grid;gap:40px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}legend{padding:0;margin-bottom:12px;font-size:26px;font-weight:900;line-height:1.35}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+label.f{display:grid;gap:6px;font-weight:700}small{font-size:14px;font-weight:400;color:var(--soft)}
+input[type=text],input[type=tel],textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;font-weight:400;background:var(--field);border:1px solid var(--line);border-radius:12px}
+textarea{min-height:132px;resize:vertical}[aria-invalid=true]{border:2px solid var(--bad)!important}
+.seg{display:flex;flex-wrap:wrap;gap:10px}.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--line);border-radius:24px;font-weight:700}
+.seg input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--dark)}.seg input:focus-visible+span{outline:3px solid #1f6bff;outline-offset:3px}
+#groups{display:grid;gap:28px}.g{display:grid;gap:12px}.gh{display:flex;gap:10px;align-items:end}.gh label{flex:1;max-width:320px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;max-width:760px}
+.pic,.add{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic button{position:absolute;top:0;left:0;width:44px;height:44px;display:grid;place-items:center}.pic button svg{width:28px;height:28px;padding:7px;border-radius:50%;background:var(--dark);color:#fff}
+.pic em{position:absolute;inset:auto 0 0;background:var(--dark);color:#fff;font-style:normal;font-size:13px;line-height:1.4;padding:5px 8px;text-align:center}
+.add{border:2px dashed var(--line);background:var(--field);display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;font-weight:700;font-size:14px;padding:6px}
+.add svg{width:28px}.add input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.add:focus-within{outline:3px solid #1f6bff;outline-offset:3px}
+.line{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+.ok{display:flex;gap:12px;align-items:start}.ok input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:#b07f00}
+#go{background:var(--sun);color:var(--dark);font-weight:900;font-size:19px;min-height:60px;padding:0 40px;border-radius:30px;justify-self:start}#go:disabled{opacity:.6;cursor:default}
+#msg{margin:0;color:var(--bad);font-weight:700}#prog{height:10px;border-radius:5px;background:var(--field);overflow:hidden}#prog div{height:100%;width:0;background:var(--sun)}
+#done{padding-block:48px 80px}#done h2{font-size:clamp(28px,4vw,42px);line-height:1.3;font-weight:900;margin:0 0 12px}#done p{max-width:52ch}
+.wa{display:inline-flex;align-items:center;min-height:58px;padding:0 30px;border-radius:29px;background:var(--sun);color:var(--dark);font-weight:900;font-size:18px;text-decoration:none;margin:12px 0}
+#ref{direction:ltr;unicode-bidi:isolate;font-weight:900}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);padding-block:28px}figure{width:min(38%,150px)}#go{justify-self:stretch}}
+</style></head><body>
+<div id="preview" hidden><div class="in">نسخة معاينة: جرّب الصفحة براحتك، الطلب مش هيتبعت ولا هيتحفظ.</div></div>
+<header><div class="in"><div><h1>ابعت صورة منتجك، وخد إعلان فيديو</h1><p>أول فيديو لمحلك مجاني، وعليه تعديل واحد. بعد كده الفيديو بـ 350 جنيه.</p></div>
+<div class="pair"><figure><img src="before.jpg" alt="صورة عادية لسبرتاية قهوة">الصورة</figure><figure><img src="after.jpg" alt="لقطة من إعلان السبرتاية وعليها الاسم والسعر">الإعلان</figure></div></div></header>
+<main class="in">
+<p id="gate" hidden style="padding-block:48px;font-size:18px"></p>
+<form id="form" novalidate>
+<fieldset><legend>صور المنتج</legend><small>صوّر المنتج لوحده في نور كويس. كل ما الصورة أوضح، الفيديو يطلع أحلى.</small>
+<div class="seg" role="radiogroup" aria-label="ألوان المنتج"><label><input type="radio" name="mode" id="one" value="one" checked><span>لون واحد</span></label><label><input type="radio" name="mode" id="many" value="many"><span>كذا لون</span></label></div>
+<div id="groups"></div><button type="button" class="line" id="addc" hidden>ضيف لون تاني</button></fieldset>
+<fieldset><legend>عن المنتج</legend><div class="two">
+<label class="f">اسم المنتج<input type="text" id="product" maxlength="80" required></label>
+<label class="f">السعر بالجنيه<input type="text" id="price" inputmode="numeric" maxlength="20" required></label></div>
+<label class="f">الوصف<small>الخامة والمقاس وأهم الميزات. اكتب الحقيقي بس، لأن الكلام ده هيظهر في الإعلان.</small><textarea id="details" maxlength="1200" required></textarea></label></fieldset>
+<fieldset><legend>بيانات محلك</legend><div class="two">
+<label class="f">اسم المحل<input type="text" id="shop" maxlength="80" autocomplete="organization" required></label>
+<label class="f">رقم الواتساب<input type="tel" id="phone" dir="ltr" style="text-align:right" maxlength="20" autocomplete="tel" placeholder="01xxxxxxxxx" required></label></div>
+<label class="ok"><input type="checkbox" id="mine" required><span>الصور دي لمنتجي فعلًا، ومن حقي أستخدمها في إعلان.</span></label></fieldset>
+<div style="display:grid;gap:14px"><div id="prog" hidden role="progressbar" aria-label="رفع الصور" aria-valuemin="0" aria-valuemax="100"><div></div></div><p id="msg" role="alert"></p><button id="go">ابعت الطلب</button></div>
+</form>
+<section id="done" hidden tabindex="-1"><h2>طلبك وصل</h2><p>رقم الطلب <span id="ref"></span>. ابعتلنا رسالة واتساب بالرقم ده عشان نبدأ، والفيديو هيوصلك على الواتساب.</p><a class="wa" id="wa" target="_blank" rel="noopener">ابعت رقم الطلب واتساب</a><br><button class="line" id="again">ابعت منتج تاني</button></section>
+</main>
+<script>{
+/* Fill these two from Supabase > Project Settings > API. Only the publishable key (sb_publishable_...) goes here, never the secret one.
+   Empty = preview mode: nothing is sent. Each shop opens the page with its own code: index.html?shop=CODE */
+const SUPABASE_URL='https://yiqntwyxpmnhbaesqiay.supabase.co',SUPABASE_KEY='sb_publishable_2JuycHOSQNLQC4TgAEcekg_Wm6-Pnm3';
+const WHATSAPP='201288992942',MAX_SIDE=2400,PER_COLOR=4,MAX_COLORS=6;
+const $=i=>document.getElementById(i),live=!!(SUPABASE_URL&&SUPABASE_KEY),code=(new URLSearchParams(location.search).get('shop')||'').trim();
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',P='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const texts=['product','price','details','shop','phone'];
+let groups=[{name:'',pics:[]}],id=crypto.randomUUID(),busy=false;
+const many=()=>$('many').checked,shown=()=>many()?groups:groups.slice(0,1);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+function save(){try{localStorage.setItem('order-draft',JSON.stringify(Object.fromEntries(texts.map(t=>[t,$(t).value]))))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('order-draft')||'{}');texts.forEach(t=>{if(d[t])$(t).value=d[t]})}catch(e){}}
+
+function draw(){
+  $('groups').replaceChildren(...shown().map((g,i)=>{
+    const box=el('div',{className:'g'});
+    if(many()){
+      const inp=el('input',{type:'text',id:'color'+i,value:g.name,maxLength:30,placeholder:'مثلًا: أسود'});inp.oninput=()=>{g.name=inp.value;inp.removeAttribute('aria-invalid')};
+      const h=el('div',{className:'gh'},el('label',{className:'f'},'اسم اللون',inp));
+      if(groups.length>1){const b=el('button',{type:'button',className:'line',textContent:'شيل اللون'});b.onclick=()=>{g.pics.forEach(p=>URL.revokeObjectURL(p.url));groups.splice(i,1);draw()};h.append(b)}
+      box.append(h)}
+    const pics=el('div',{className:'pics'});
+    g.pics.forEach((p,k)=>{const b=el('button',{type:'button',innerHTML:X});b.setAttribute('aria-label','شيل الصورة '+(k+1));b.onclick=()=>{URL.revokeObjectURL(p.url);g.pics.splice(k,1);draw()};
+      pics.append(el('div',{className:'pic'},el('img',{src:p.url,alt:'صورة '+(k+1)}),b,...(p.small?[el('em',{textContent:'صغيرة، لو عندك أوضح غيّرها'})]:[])))});
+    if(g.pics.length<PER_COLOR){const f=el('input',{type:'file',id:'file'+i,accept:'image/jpeg,image/png,image/webp',multiple:true});f.setAttribute('aria-label','ضيف صور');f.onchange=()=>add(g,[...f.files]);
+      const a=el('div',{className:'add',innerHTML:P});a.append(g.pics.length?'صورة كمان':'ضيف صور',f);
+      a.ondragover=e=>e.preventDefault();a.ondrop=e=>{e.preventDefault();add(g,[...e.dataTransfer.files])};pics.append(a)}
+    box.append(pics);return box}));
+  $('addc').hidden=!many()||groups.length>=MAX_COLORS;
+}
+async function shrink(file){ // turns any photo into an upright JPEG no larger than MAX_SIDE, which also drops its GPS data
+  const src=URL.createObjectURL(file);
+  try{const im=new Image();im.src=src;await im.decode();
+    const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,MAX_SIDE/Math.max(w,h)),c=el('canvas',{width:Math.round(w*s),height:Math.round(h*s)}),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));if(!blob)throw 0;
+    return{blob,url:URL.createObjectURL(blob),small:Math.min(w,h)<800,sent:''}}
+  finally{URL.revokeObjectURL(src)}}
+async function add(g,files){
+  $('msg').textContent='';let bad=0;const room=PER_COLOR-g.pics.length;
+  for(const f of files.slice(0,room)){try{g.pics.push(await shrink(f))}catch(e){bad++}}
+  if(bad)$('msg').textContent='في صورة مقدرناش نفتحها. ابعتها JPG أو PNG.';
+  else if(files.length>room)$('msg').textContent=`أقصى عدد ${PER_COLOR} صور لكل لون، فأخدنا أول ${room}.`;
+  draw()}
+
+const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d+]/g,'');
+function check(){
+  document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+  const gs=shown(),bad=(e,m)=>{e.setAttribute('aria-invalid','true');e.focus();return m};
+  for(let i=0;i<gs.length;i++){if(!gs[i].pics.length)return bad($('file'+i),many()?'كل لون محتاج صورة واحدة على الأقل.':'ضيف صورة واحدة على الأقل للمنتج.');if(many()&&!gs[i].name.trim())return bad($('color'+i),'اكتب اسم اللون.')}
+  for(const [t,m] of [['product','اكتب اسم المنتج.'],['price','اكتب السعر.'],['details','اكتب وصف المنتج.'],['shop','اكتب اسم المحل.']])if(!$(t).value.trim())return bad($(t),m);
+  if(!/^(\+?20|0)?1[0125]\d{8}$/.test(digits($('phone').value)))return bad($('phone'),'رقم الواتساب مش مظبوط. اكتبه زي 01012345678.');
+  if(!$('mine').checked)return bad($('mine'),'علّم على إن الصور لمنتجك.');
+  return ''}
+// both headers carry the key, as Supabase's own client does for data and Storage: Storage refuses a request without Authorization
+const head={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
+async function rpc(fn,body){const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{...head,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.json().catch(()=>({}))).message||r.status);return r.status==204?null:r.json()}
+async function send(){
+  const gs=shown(),all=gs.flatMap(g=>g.pics);let n=0;
+  const step=()=>{const p=Math.round(++n/(all.length+1)*100);$('prog').firstChild.style.width=p+'%';$('prog').setAttribute('aria-valuenow',p)};
+  for(const p of all){ // a photo already sent is not sent again after a failed try
+    if(!p.sent){const path=`${code||'preview'}/${id}/${crypto.randomUUID()}.jpg`;
+      if(live){const r=await fetch(`${SUPABASE_URL}/storage/v1/object/orders/${path}`,{method:'POST',headers:{...head,'Content-Type':'image/jpeg'},body:p.blob});if(!r.ok)throw Error('upload '+r.status)}
+      p.sent=path}
+    step()}
+  const order={shop_name:$('shop').value.trim(),phone:digits($('phone').value),product:$('product').value.trim(),price:$('price').value.trim(),details:$('details').value.trim(),
+    colors:gs.map(g=>({name:many()?g.name.trim():'',photos:g.pics.map(p=>p.sent)}))};
+  if(live)await rpc('submit_order',{p_code:code,p_id:id,p_order:order});
+  step()}
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const m=check();$('msg').textContent=m;if(m)return;
+  busy=true;$('go').disabled=true;$('go').textContent='بنبعت الصور…';$('prog').hidden=false;
+  try{await send();const ref=id.slice(0,6).toUpperCase();$('ref').textContent=ref;
+    $('wa').href=`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`بعتلك طلب فيديو رقم ${ref}\nالمنتج: ${$('product').value.trim()}\nالمحل: ${$('shop').value.trim()}`);
+    if(!live)$('done').querySelector('h2').textContent='طلبك وصل (معاينة، مفيش حاجة اتبعتت)';$('form').hidden=true;$('done').hidden=false;$('done').focus();scrollTo(0,$('done').offsetTop)}
+  catch(err){$('msg').textContent=/limit/.test(err.message)?'خلصت عدد الفيديوهات المتاح لمحلك في التجربة. كلمنا واتساب على 01288992942.':'الطلب متبعتش. اتأكد من النت ودوس تاني، والصور اللي اترفعت مش هتترفع من الأول.'}
+  busy=false;$('go').disabled=false;$('go').textContent='ابعت الطلب';$('prog').hidden=true;$('prog').firstChild.style.width=0};
+$('again').onclick=()=>{groups.forEach(g=>g.pics.forEach(p=>URL.revokeObjectURL(p.url)));groups=[{name:'',pics:[]}];id=crypto.randomUUID();['product','price','details'].forEach(t=>$(t).value='');$('mine').checked=false;$('one').checked=true;save();draw();$('done').hidden=true;$('form').hidden=false;scrollTo(0,0)};
+$('one').onchange=$('many').onchange=()=>{if(many()&&groups.length<2)groups.push({name:'',pics:[]});draw()};
+$('addc').onclick=()=>{groups.push({name:'',pics:[]});draw();$('color'+(groups.length-1)).focus()};
+texts.forEach(t=>$(t).addEventListener('input',()=>{$(t).removeAttribute('aria-invalid');save()}));
+load();draw();$('preview').hidden=live;
+if(live)(async()=>{const stop=t=>{$('gate').textContent=t;$('gate').hidden=false;$('form').hidden=true};
+  if(!code)return stop('اللينك ده ناقص كود المحل. افتح اللينك اللي وصلك على الواتساب زي ما هو.');
+  try{const s=await rpc('check_shop',{p_code:code});if(s==null)stop('الكود ده مش شغال، أو خلص عدد الفيديوهات المتاح ليه. كلمنا واتساب على 01288992942.');else if(!$('shop').value)$('shop').value=s}catch(e){}})();
+}</script></body></html>
