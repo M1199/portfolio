@@ -38,11 +38,10 @@ header #name{font-weight:600;font-size:16px;margin:0 0 8px}
 #what ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px 32px}
 #what li{color:#d9cfe0}#what b{display:block;color:var(--sun);font-size:16px;font-weight:600;line-height:1.6;margin-bottom:4px}
 #talk{background:var(--sun);color:var(--dark);padding-block:clamp(36px,4.5vw,56px)}#talk h2{margin-bottom:4px}#talk p{margin:0 0 20px;font-size:16px}#num{text-align:right;font-weight:600;margin:12px 0 0!important}
-footer{padding-block:24px;font-size:13px;color:var(--soft)}
 #grid{display:grid;gap:clamp(40px,5vw,64px) 24px}
 .cat h2{margin:0}.cat p{margin:0;color:var(--soft);font-size:14px}
 .row{display:grid;gap:28px 16px;margin-top:16px}
-@media(min-width:760px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}.five{grid-column:span 5}.three{grid-column:span 3}.two{grid-column:span 2}.row{gap:28px 24px}.five .row{grid-template-columns:repeat(5,minmax(0,1fr))}.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}.two .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:760px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}.five{grid-column:span 5}.three{grid-column:span 3}.two{grid-column:span 2}#cat1,#cat3,#cat4{order:1}.row{gap:28px 24px}.five .row{grid-template-columns:repeat(5,minmax(0,1fr))}.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}.two .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .short{display:none}
 #tabs button[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--dark)}
 @media(max-width:759px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.three .row>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.you{align-self:start}#grid{gap:44px}
@@ -87,7 +86,6 @@ footer{padding-block:24px;font-size:13px;color:var(--soft)}
 <li><b>موسيقى ومؤثرات</b>متظبطة على حركة المنتج والكلام.</li>
 <li><b>مقاس الموبايل</b>فيديو بالطول، الإعلان من 8 لـ 32 ثانية والشرح من دقيقة لدقيقة ونص، للريلز والتيك توك والستوري.</li></ul></div></section>
 <section id="talk" hidden><div class="in"><h2>عايز إعلان لمنتجك؟</h2><p>ابعتلي صورة المنتج وكلمني على التفاصيل.</p><a class="wa" hidden>كلمني واتساب</a><p id="num" dir="ltr"></p></div></section>
-<footer class="in">الأسماء والعلامات التجارية ملك أصحابها. إعلانات Danbaoly وChanel وDior وMichael Kors وRay-Ban وNike وLevi's وadidas وLogitech وRazer تجريبية، اتعملت كنماذج شغل ومش بطلب من الشركات دي، وصور المنتجات من Unsplash ما عدا شنطة Danbaoly وخاتم Dior وحلق Chanel ونضارة Ray-Ban وساعة Michael Kors وكوتشي Nike وكوتشي adidas وجينز Levi's فهم 3D بالكامل. إعلان محل الماسة وشنطة الظهر تجريبيين، والموديل اللي في إعلان الماسة متولدة بالذكاء الاصطناعي.</footer>
 <div id="view" role="dialog" aria-modal="true" aria-label="مشاهدة الإعلان"><div id="reel" tabindex="0"></div>
 <button class="rnd" id="x" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 <button class="rnd" id="mute" aria-label="كتم الصوت أو تشغيله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="s1" d="M17 8.500a5 5 0 0 1 0 7"/><path class="s0" d="M17 9l5 6M22 9l-5 6"/></svg></button>
@@ -98,7 +96,24 @@ footer{padding-block:24px;font-size:13px;color:var(--soft)}
 /* Fill these two in: the name shown at the top, and the WhatsApp number in international form, digits only. Empty = hidden. */
 const NAME='',WHATSAPP='201288992942';
 const CATS=[ // each category: title, note, class, ads. An ad is [file name in v/ and #link, name, first line]
- ['شنط وإكسسوارات وملابس','إعلانات تجريبية، مش بطلب من البراندات','five',[
+ ['فيديوهات شرح','معلومة في دقيقة، بالرسم والصوت','three',[
+  ['visa-atm','رحلة الفيزا جوه الـATM','إيه اللي بيحصل للكارت؟'],
+  ['egp-100','الـ100 جنيه بتفقد قيمتها إزاي؟','التضخم بالمقص والورق'],
+  ['bank-profit','البنك بيكسب منين أصلاً؟','فلوسك مش قاعدة في الخزنة!']]],
+ ['إعلانات Zonline Systems','إعلانات لخدمات شركتنا، والمشاهد توضيحية','five',[
+  ['svc-website','جولة في موقعنا','خلّي شغلك يمشي لوحده'],
+  ['svc-whatsapp','الرد الآلي على واتساب','زبونة بعتتلك، مين يرد؟'],
+  ['svc-late-reply','الرد المتأخر','كام عميل بعتلك النهارده؟'],
+  ['svc-two-ways','متجر إلكتروني','نفس الطلب بطريقتين'],
+  ['svc-invoice','من رسالة لفاتورة','من غير ما تكتب حرف'],
+  ['svc-employee','موظف 24 ساعة','مطلوب موظف!'],
+  ['svc-story-1','ستوري: بكام؟','اتسألت كام مرة النهارده؟'],
+  ['svc-story-2','ستوري: محتاج سيستم؟','تلات علامات'],
+  ['svc-story-3','ستوري: ربط البرامج','اكتب الأوردر مرة واحدة']]],
+ ['كمبيوتر','','two',[
+  ['logitech-mx','ماوس Logitech MX','كليك، كليك كليك'],
+  ['razer-keyboard','كيبورد Razer','بتكتب؟ ولا بتلعب؟']]],
+ ['شنط وإكسسوارات وملابس','','five',[
   ['danbaoly-bag','شنطة Danbaoly','التفاصيل بتفرق'],
   ['almasa-bag','شنطة محل الماسة','يومِك طويل؟ شنطة واحدة!'],
   ['leather-backpack','شنطة ظهر جلد','شنطتك بقت قديمة؟'],
@@ -119,32 +134,15 @@ const CATS=[ // each category: title, note, class, ads. An ad is [file name in v
   ['tab-a11-cases','جرابات Tab A11','التابلت بتاعك لابس إيه؟'],
   ['samsung-25w','شاحن سامسونج 25W','1% وهيفصل!'],
   ['aw-c053','وصلة شحن AW-C053','اتنيها، لفّها، شدّها'],
-  ['coffee-burner','سبرتاية القهوة','القهوة مش استعجال']]],
- ['كمبيوتر','إعلانات تجريبية','two',[
-  ['logitech-mx','ماوس Logitech MX','كليك، كليك كليك'],
-  ['razer-keyboard','كيبورد Razer','بتكتب؟ ولا بتلعب؟']]],
- ['فيديوهات شرح','معلومة في دقيقة، بالرسم والصوت','three',[
-  ['visa-atm','رحلة الفيزا جوه الـATM','إيه اللي بيحصل للكارت؟'],
-  ['egp-100','الـ100 جنيه بتفقد قيمتها إزاي؟','التضخم بالمقص والورق'],
-  ['bank-profit','البنك بيكسب منين أصلاً؟','فلوسك مش قاعدة في الخزنة!']]],
- ['إعلانات Zonline Systems','إعلانات لخدمات شركتنا، والمشاهد توضيحية','five',[
-  ['svc-website','جولة في موقعنا','خلّي شغلك يمشي لوحده'],
-  ['svc-whatsapp','الرد الآلي على واتساب','زبونة بعتتلك، مين يرد؟'],
-  ['svc-late-reply','الرد المتأخر','كام عميل بعتلك النهارده؟'],
-  ['svc-two-ways','متجر إلكتروني','نفس الطلب بطريقتين'],
-  ['svc-invoice','من رسالة لفاتورة','من غير ما تكتب حرف'],
-  ['svc-employee','موظف 24 ساعة','مطلوب موظف!'],
-  ['svc-story-1','ستوري: بكام؟','اتسألت كام مرة النهارده؟'],
-  ['svc-story-2','ستوري: محتاج سيستم؟','تلات علامات'],
-  ['svc-story-3','ستوري: ربط البرامج','اكتب الأوردر مرة واحدة']]]];
+  ['coffee-burner','سبرتاية القهوة','القهوة مش استعجال']]]];
 const ADS=CATS.flatMap(c=>c[3]);
 const $=i=>document.getElementById(i),view=$('view'),reel=$('reel'),play='<svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.500.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>';
 const card=([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل إعلان ${n}"><span class="pic"><img src="v/${id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w'-]*( [\w'-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`;
-$('grid').innerHTML=CATS.map(([t,note,c,l],i)=>`<section class="cat ${c}" id="cat${i}"><h2>${t}</h2>${note?`<p>${note}</p>`:''}<div class="row">${l.map(card).join('')}${i==CATS.length-1?'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>':''}</div></section>`).join('');
+$('grid').innerHTML=CATS.map(([t,note,c,l],i)=>`<section class="cat ${c}" id="cat${i}"><h2>${t}</h2>${note?`<p>${note}</p>`:''}<div class="row">${l.map(card).join('')}${l[0][0].startsWith('svc-')?'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>':''}</div></section>`).join('');
 reel.innerHTML=ADS.map(([id,n])=>`<section><video src="v/${id}.mp4" poster="v/${id}.jpg" preload="none" playsinline loop aria-label="${n}"></video><div class="bar"><div></div></div></section>`).join('');
-const SHORT=['شنط ولبس','موبايلات','كمبيوتر','شرح','خدماتنا'];
+const SHORT=['شرح','خدماتنا','كمبيوتر','شنط ولبس','موبايلات'];
 $('tabs').firstChild.innerHTML=CATS.map(([t],i)=>`<button data-to="cat${i}" aria-label="${t}"><span class="long">${t.replace('Zonline Systems','<bdi>Zonline Systems</bdi>')}</span><span class="short">${SHORT[i]}</span></button>`).join('');
-const spy=()=>{let on=-1;CATS.forEach((c,i)=>{if($('cat'+i).getBoundingClientRect().top<innerHeight*.4)on=i});if($('grid').getBoundingClientRect().bottom<innerHeight*.4)on=-1;[...$('tabs').firstChild.children].forEach((b,i)=>i==on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+const spy=()=>{let on=-1,best=-1/0;CATS.forEach((c,i)=>{const t=$('cat'+i).getBoundingClientRect().top;if(t<innerHeight*.4&&t>best+1){on=i;best=t}});if($('grid').getBoundingClientRect().bottom<innerHeight*.4)on=-1;[...$('tabs').firstChild.children].forEach((b,i)=>i==on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
 addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 const vids=[...reel.querySelectorAll('video')];let cur=-1,mute=false,from=null;
