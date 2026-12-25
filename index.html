@@ -21,8 +21,9 @@ header{background:var(--sun);color:var(--dark);overflow:hidden}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:min(56vh,440px)}
 h1{font-size:clamp(26px,3.3vw,40px);line-height:1.4;font-weight:700;margin:0 0 10px;text-wrap:balance}
 header p{margin:0 0 24px;font-size:16px;max-width:38ch}
-#all{background:var(--dark);color:#fff;font-weight:600;font-size:16px;min-height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;gap:10px;margin-inline-end:8px;vertical-align:middle}
-#all svg{width:14px}
+#all{background:var(--dark);color:#fff;font-weight:600;font-size:16px;min-height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;gap:10px;}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+#all svg{width:14px;flex:none}
 .fan{position:relative;align-self:stretch;min-height:300px}
 .fan img{position:absolute;top:50%;left:50%;width:min(42%,195px);border-radius:20px;box-shadow:0 14px 34px #5a390059}
 .fan img:nth-child(1){transform:translate(-112%,-44%) rotate(-11deg)}
@@ -42,7 +43,14 @@ footer{padding-block:24px;font-size:13px;color:var(--soft)}
 .cat h2{margin:0}.cat p{margin:0;color:var(--soft);font-size:14px}
 .row{display:grid;gap:28px 16px;margin-top:16px}
 @media(min-width:760px){#grid{grid-template-columns:repeat(5,minmax(0,1fr))}.five{grid-column:span 5}.three{grid-column:span 3}.two{grid-column:span 2}.row{gap:28px 24px}.five .row{grid-template-columns:repeat(5,minmax(0,1fr))}.three .row{grid-template-columns:repeat(3,minmax(0,1fr))}.two .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:759px){.row{grid-auto-flow:column;grid-auto-columns:min(58vw,260px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);scrollbar-width:none;padding-block:4px}.row::-webkit-scrollbar{display:none}.row>*{scroll-snap-align:start}.you{align-self:start}}
+.short{display:none}
+#tabs button[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--dark)}
+@media(max-width:759px){.row{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.three .row>:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.you{align-self:start}#grid{gap:44px}
+.long{display:none}.short{display:inline}#tabs .in{gap:6px;padding-inline:10px;padding-block:8px}#tabs button{flex:1 0 auto;padding:0 9px;font-size:13px}.cat{scroll-margin-top:68px}
+.card b{font-size:14px;margin-top:8px}.card small{font-size:12px}.card span.pic,.you{border-radius:14px}.card i{width:34px;height:34px;bottom:8px;left:8px}}
+@media(max-width:359px){.cta>*{font-size:14px!important}}
+@media(max-width:399px){#tabs .in{gap:4px;padding-inline:8px}#tabs button{padding:0 6px;font-size:12px}}
+@media(min-width:560px) and (max-width:759px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.three .row>:last-child:nth-child(odd){grid-column:auto;width:auto}}
 .you{aspect-ratio:9/16;border-radius:18px;background:var(--sun);color:var(--dark);display:grid;place-content:center;text-align:center;padding:14px;text-decoration:none;font-size:14px}.you b{font-size:20px;line-height:1.5;font-weight:700;margin-bottom:4px}
 .card{display:flex;flex-direction:column;justify-content:flex-start;text-align:start}.card>*{width:100%}
 .card span.pic{display:block;position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#ddd}
@@ -64,11 +72,12 @@ footer{padding-block:24px;font-size:13px;color:var(--soft)}
 #x{top:14px;right:14px}#mute{top:14px;left:14px}#up{left:14px;bottom:78px}#down{left:14px;bottom:20px}
 #tap{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:2;background:var(--sun);color:var(--dark);font-weight:600;min-height:44px;padding:0 20px;border-radius:22px;white-space:nowrap}
 [hidden]{display:none!important}
-@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-top:32px}.fan{min-height:270px;margin-top:20px}.fan img{top:8px;width:40%;transform-origin:top}.fan img:nth-child(1){transform:translate(-118%,22px) rotate(-9deg)}.fan img:nth-child(2){transform:translate(18%,22px) rotate(9deg)}.fan img:nth-child(3){transform:translate(-50%,0)}#up,#down{display:none}}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr);gap:0;padding-top:22px}header p{margin-bottom:16px;font-size:15px}header #name{margin-bottom:4px}.cta>*{flex:1;justify-content:center;padding:0 10px;white-space:nowrap}.fan{min-height:216px;margin-top:16px}.fan img{top:0;width:32%;max-width:150px;transform-origin:top}.fan img:nth-child(1){transform:translate(-122%,20px) rotate(-9deg)}.fan img:nth-child(2){transform:translate(22%,20px) rotate(9deg)}.fan img:nth-child(3){transform:translate(-50%,0)}main{padding-block:24px 48px}#up,#down{display:none}}
+@media(min-width:760px){#tabs .in{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="in"><div><p id="name" hidden></p><h1>بعمل إعلانات فيديو للمنتجات</h1><p>دي 34 نموذج من شغلي، إعلانات وفيديوهات شرح. دوس على أي واحد واتفرج عليه بالصوت.</p>
-<button id="all"><svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.5.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>شوف الشغل</button> <a class="wa" hidden>كلمني واتساب</a></div>
+<div class="cta"><button id="all"><svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.5.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>شوف الشغل</button> <a class="wa" hidden>كلمني واتساب</a></div></div>
 <div class="fan"><img src="v/nike-air-force.jpg" alt=""><img src="v/dior-ring.jpg" alt=""><img src="v/danbaoly-bag.jpg" alt=""></div></div></header>
 <nav id="tabs" aria-label="أقسام الشغل"><div class="in"></div></nav>
 <main class="in" id="grid"></main>
@@ -133,7 +142,10 @@ const $=i=>document.getElementById(i),view=$('view'),reel=$('reel'),play='<svg v
 const card=([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل إعلان ${n}"><span class="pic"><img src="v/${id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w'-]*( [\w'-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`;
 $('grid').innerHTML=CATS.map(([t,note,c,l],i)=>`<section class="cat ${c}" id="cat${i}"><h2>${t}</h2>${note?`<p>${note}</p>`:''}<div class="row">${l.map(card).join('')}${i==CATS.length-1?'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>':''}</div></section>`).join('');
 reel.innerHTML=ADS.map(([id,n])=>`<section><video src="v/${id}.mp4" poster="v/${id}.jpg" preload="none" playsinline loop aria-label="${n}"></video><div class="bar"><div></div></div></section>`).join('');
-$('tabs').firstChild.innerHTML=CATS.map(([t],i)=>`<button data-to="cat${i}">${t.replace('Zonline Systems','<bdi>Zonline Systems</bdi>')}</button>`).join('');
+const SHORT=['شنط ولبس','موبايلات','كمبيوتر','شرح','خدماتنا'];
+$('tabs').firstChild.innerHTML=CATS.map(([t],i)=>`<button data-to="cat${i}" aria-label="${t}"><span class="long">${t.replace('Zonline Systems','<bdi>Zonline Systems</bdi>')}</span><span class="short">${SHORT[i]}</span></button>`).join('');
+const spy=()=>{let on=-1;CATS.forEach((c,i)=>{if($('cat'+i).getBoundingClientRect().top<innerHeight*.4)on=i});if($('grid').getBoundingClientRect().bottom<innerHeight*.4)on=-1;[...$('tabs').firstChild.children].forEach((b,i)=>i==on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 const vids=[...reel.querySelectorAll('video')];let cur=-1,mute=false,from=null;
 const icon=()=>{$('mute').querySelector('.s0').style.display=mute?'':'none';$('mute').querySelector('.s1').style.display=mute?'none':''};
