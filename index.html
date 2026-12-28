@@ -145,11 +145,14 @@ const CATS=[ // each category: title, note, class, ads. An ad is [file name in v
   ["k-eido","إيده","كان ماسك إيدك عشان ماتقعش"],
   ["k-zaman-bab","زمان الباب كان مفتوح","خبّطت على جارك إمتى؟"],
   ["k-el-donya-3allemetny","الدنيا علّمتني","اللي باعك وإنت واقع"]]]];
+const V='?2'; // raise this number after replacing a file in v/, so browsers fetch the new one
+// Browsers keep the page for 10 minutes: when a newer one is published, load it right away (once per version)
+fetch(location.pathname,{cache:'no-cache'}).then(r=>{const m=r.headers.get('last-modified');if(m&&Date.parse(m)-Date.parse(document.lastModified)>1500&&sessionStorage.seen!=m){sessionStorage.seen=m;location.reload()}}).catch(()=>{});
 const ADS=CATS.flatMap(c=>c[3]);
 const $=i=>document.getElementById(i),view=$('view'),reel=$('reel'),play='<svg viewBox="0 0 16 18" fill="currentColor"><path d="M1 1.8v14.4a1 1 0 0 0 1.500.9l12.4-7.2a1 1 0 0 0 0-1.8L2.500.9A1 1 0 0 0 1 1.800z"/></svg>';
-const card=([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل فيديو ${n}"><span class="pic"><img src="v/${id}.jpg" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w'-]*( [\w'-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`;
+const card=([id,n,d])=>`<button class="card" data-id="${id}" aria-label="شغّل فيديو ${n}"><span class="pic"><img src="v/${id}.jpg${V}" alt="" loading="lazy" width="720" height="1280"><i>${play}</i></span><b>${n.replace(/[A-Z0-9][\w'-]*( [\w'-]+)*/i,'<bdi>$&</bdi>')}</b><small>${d}</small></button>`;
 $('grid').innerHTML=CATS.map(([t,note,c,l],i)=>`<section class="cat ${c}" id="cat${i}"><h2>${t}</h2>${note?`<p>${note}</p>`:''}<div class="row">${l.map(card).join('')}${l[0][0].startsWith('svc-')?'<a class="you"><b>منتجك هنا</b>الإعلان الجاي ممكن يبقى بتاعك</a>':''}</div></section>`).join('');
-reel.innerHTML=ADS.map(([id,n])=>`<section><video src="v/${id}.mp4" poster="v/${id}.jpg" preload="none" playsinline loop aria-label="${n}"></video><div class="bar"><div></div></div></section>`).join('');
+reel.innerHTML=ADS.map(([id,n])=>`<section><video src="v/${id}.mp4${V}" poster="v/${id}.jpg${V}" preload="none" playsinline loop aria-label="${n}"></video><div class="bar"><div></div></div></section>`).join('');
 const SHORT=['شرح','خدماتنا','كمبيوتر','شنط ولبس','موبايلات','كلمات'];
 $('tabs').firstChild.innerHTML=CATS.map(([t],i)=>`<button data-to="cat${i}" aria-label="${t}"><span class="long">${t.replace('Zonline Systems','<bdi>Zonline Systems</bdi>')}</span><span class="short">${SHORT[i]}</span></button>`).join('');
 const spy=()=>{let on=-1,best=-1/0;CATS.forEach((c,i)=>{const t=$('cat'+i).getBoundingClientRect().top;if(t<innerHeight*.4&&t>best+1){on=i;best=t}});if($('grid').getBoundingClientRect().bottom<innerHeight*.4)on=-1;[...$('tabs').firstChild.children].forEach((b,i)=>i==on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
@@ -166,7 +169,7 @@ const sound=()=>{mute=!mute;if(cur>=0)vids[cur].muted=mute;$('tap').hidden=true;
 reel.addEventListener('scroll',()=>{if(!view.classList.contains('on'))return;const i=Math.round(reel.scrollTop/reel.clientHeight);if(i!=cur&&Math.abs(reel.scrollTop/reel.clientHeight-i)<.3)start(i)},{passive:true});
 addEventListener('resize',()=>{if(cur>=0)reel.scrollTop=cur*reel.clientHeight});
 vids.forEach((v,i)=>{v.addEventListener('click',()=>{if(!$('tap').hidden)sound();else v.paused?v.play():v.pause()});v.addEventListener('timeupdate',()=>{v.closest('section').querySelector('.bar div').style.width=v.currentTime/v.duration*100+'%'});
-  v.addEventListener('error',async()=>{if(v.dataset.blob)return;v.dataset.blob=1;try{v.src=URL.createObjectURL(await(await fetch(`v/${ADS[i][0]}.mp4`)).blob());if(cur==i)start(i)}catch(e){}})});
+  v.addEventListener('error',async()=>{if(v.dataset.blob)return;v.dataset.blob=1;try{v.src=URL.createObjectURL(await(await fetch(`v/${ADS[i][0]}.mp4${V}`)).blob());if(cur==i)start(i)}catch(e){}})});
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(ADS.findIndex(a=>a[0]==c.dataset.id))});
 $('all').onclick=()=>open(0);$('x').onclick=shut;$('mute').onclick=$('tap').onclick=sound;$('up').onclick=()=>go(-1);$('down').onclick=()=>go(1);
 addEventListener('keydown',e=>{if(cur<0)return;if(e.key=='Escape')shut();else if(e.key=='ArrowDown'||e.key=='ArrowLeft'){e.preventDefault();go(1)}else if(e.key=='ArrowUp'||e.key=='ArrowRight'){e.preventDefault();go(-1)}});
