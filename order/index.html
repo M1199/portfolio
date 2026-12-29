@@ -72,7 +72,7 @@ textarea{min-height:132px;resize:vertical}[aria-invalid=true]{border:2px solid v
 /* Fill these two from Supabase > Project Settings > API. Only the publishable key (sb_publishable_...) goes here, never the secret one.
    Empty = preview mode: nothing is sent. Each shop opens the page with its own code: index.html?shop=CODE */
 const SUPABASE_URL='https://yiqntwyxpmnhbaesqiay.supabase.co',SUPABASE_KEY='sb_publishable_2JuycHOSQNLQC4TgAEcekg_Wm6-Pnm3';
-const WHATSAPP='201032921546',MAX_SIDE=2400,PER_COLOR=4,MAX_COLORS=6;
+const WHATSAPP='201288992922',MAX_SIDE=2400,PER_COLOR=4,MAX_COLORS=6;
 const $=i=>document.getElementById(i),live=!!(SUPABASE_URL&&SUPABASE_KEY),code=(new URLSearchParams(location.search).get('shop')||'').trim();
 const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',P='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const texts=['product','price','details','shop','phone'];
@@ -143,7 +143,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const m=check();$
   try{await send();const ref=id.slice(0,6).toUpperCase();$('ref').textContent=ref;
     $('wa').href=`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`بعتلك طلب فيديو رقم ${ref}\nالمنتج: ${$('product').value.trim()}\nالمحل: ${$('shop').value.trim()}`);
     if(!live)$('done').querySelector('h2').textContent='طلبك وصل (معاينة، مفيش حاجة اتبعتت)';$('form').hidden=true;$('done').hidden=false;$('done').focus();scrollTo(0,$('done').offsetTop)}
-  catch(err){$('msg').textContent=/limit/.test(err.message)?'خلصت عدد الفيديوهات المتاح لمحلك في التجربة. كلمنا واتساب على 01032921546.':'الطلب متبعتش. اتأكد من النت ودوس تاني، والصور اللي اترفعت مش هتترفع من الأول.'}
+  catch(err){$('msg').textContent=/limit/.test(err.message)?'خلصت عدد الفيديوهات المتاح لمحلك في التجربة. كلمنا واتساب على 01288992922.':'الطلب متبعتش. اتأكد من النت ودوس تاني، والصور اللي اترفعت مش هتترفع من الأول.'}
   busy=false;$('go').disabled=false;$('go').textContent='ابعت الطلب';$('prog').hidden=true;$('prog').firstChild.style.width=0};
 $('again').onclick=()=>{groups.forEach(g=>g.pics.forEach(p=>URL.revokeObjectURL(p.url)));groups=[{name:'',pics:[]}];id=crypto.randomUUID();['product','price','details'].forEach(t=>$(t).value='');$('mine').checked=false;$('one').checked=true;save();draw();$('done').hidden=true;$('form').hidden=false;scrollTo(0,0)};
 $('one').onchange=$('many').onchange=()=>{if(many()&&groups.length<2)groups.push({name:'',pics:[]});draw()};
@@ -152,5 +152,5 @@ texts.forEach(t=>$(t).addEventListener('input',()=>{$(t).removeAttribute('aria-i
 load();draw();$('preview').hidden=live;
 if(live)(async()=>{const stop=t=>{$('gate').textContent=t;$('gate').hidden=false;$('form').hidden=true};
   if(!code)return stop('اللينك ده ناقص كود المحل. افتح اللينك اللي وصلك على الواتساب زي ما هو.');
-  try{const s=await rpc('check_shop',{p_code:code});if(s==null)stop('الكود ده مش شغال، أو خلص عدد الفيديوهات المتاح ليه. كلمنا واتساب على 01032921546.');else if(!$('shop').value)$('shop').value=s}catch(e){}})();
+  try{const s=await rpc('check_shop',{p_code:code});if(s==null)stop('الكود ده مش شغال، أو خلص عدد الفيديوهات المتاح ليه. كلمنا واتساب على 01288992922.');else if(!$('shop').value)$('shop').value=s}catch(e){}})();
 }</script></body></html>
